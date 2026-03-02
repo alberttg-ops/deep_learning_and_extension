@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Phone OCR Extension",
+  "version": "1.0",
+  "description": "Handwritten phone number OCR (offline demo)",
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html"
+  },
+
+  "permissions": ["activeTab", "scripting", "tabs"],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "model/phone_model.onnx",
+        "model/ort.min.js",
+        "model/ort-wasm.wasm",
+        "model/ort-wasm-simd.wasm"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  }
+}
